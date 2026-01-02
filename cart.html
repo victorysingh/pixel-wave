@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart | PixelWave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">PW</div>
+    <span>PixelWave</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<section class="cart-section">
+  <h2 class="section-title">Your Cart</h2>
+
+  <ul id="cartItems"></ul>
+
+  <div class="cart-summary">
+    <p>Subtotal: ₹<span id="subtotal">0</span></p>
+    <p>GST (18%): ₹<span id="gst">0</span></p>
+    <h3>Total: ₹<span id="total">0</span></h3>
+  </div>
+
+  <button onclick="checkout()" class="btn primary">Confirm Purchase</button>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let subtotal = 0;
+
+const list = document.getElementById("cartItems");
+
+cart.forEach(item => {
+  const li = document.createElement("li");
+  li.textContent = `${item.service} — ₹${item.price}`;
+  list.appendChild(li);
+  subtotal += item.price;
+});
+
+const gst = Math.round(subtotal * 0.18);
+document.getElementById("subtotal").textContent = subtotal;
+document.getElementById("gst").textContent = gst;
+document.getElementById("total").textContent = subtotal + gst;
+
+function checkout() {
+  alert("Order confirmed. Thank you!");
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+</body>
+</html>

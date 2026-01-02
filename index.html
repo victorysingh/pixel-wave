@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PixelWave</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="brand">
+    <div class="logo">PW</div>
+    <span>PixelWave</span>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>
+      We build digital products<br>
+      <span>that feel effortless</span>
+    </h1>
+    <p>
+      PixelWave is a creative studio crafting modern websites,
+      interfaces and brand experiences.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn primary">Our Services</a>
+      <a href="#contact" class="btn outline">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="assets/hero.png" alt="Hero Illustration">
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="section">
+  <div class="section-head">
+    <h2>Our Expertise</h2>
+    <p>Focused solutions designed to solve real business problems.</p>
+  </div>
+
+  <div class="service-row">
+    <div class="service-text">
+      <h3>Web Development</h3>
+      <p>
+        We build fast, scalable and visually refined websites
+        that perform across all devices.
+      </p>
+      <ul>
+        <li>Responsive layouts</li>
+        <li>SEO-friendly structure</li>
+        <li>Performance optimized</li>
+      </ul>
+      <strong>₹5000</strong><br><br>
+      <button onclick="addToCart('Web Development',5000)" class="btn primary">
+        Add to Cart
+      </button>
+    </div>
+    <img src="assets/web-service.png" alt="Web Development">
+  </div>
+
+  <div class="service-row reverse">
+    <div class="service-text">
+      <h3>UI / UX Design</h3>
+      <p>
+        Human-centered interfaces designed to guide users
+        naturally and intuitively.
+      </p>
+      <ul>
+        <li>User research</li>
+        <li>Wireframes & prototypes</li>
+        <li>Design systems</li>
+      </ul>
+      <strong>₹3000</strong><br><br>
+      <button onclick="addToCart('UI/UX Design',3000)" class="btn primary">
+        Add to Cart
+      </button>
+    </div>
+    <img src="assets/uiux-service.png" alt="UI UX Design">
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="section soft">
+  <div class="section-head center">
+    <h2>What clients say</h2>
+  </div>
+
+  <div class="testimonial-grid">
+    <blockquote>
+      “PixelWave delivered a clean, modern website that exceeded expectations.”
+      <span>— Sarah J., Marketing Lead</span>
+    </blockquote>
+
+    <blockquote>
+      “Excellent attention to detail and strong design sense.”
+      <span>— Arjun K., Founder</span>
+    </blockquote>
+
+    <blockquote>
+      “Their UI/UX work significantly improved user engagement.”
+      <span>— Leah P., Product Manager</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section">
+  <div class="section-head center">
+    <h2>Let’s work together</h2>
+    <p>Tell us about your project and we’ll take it from there.</p>
+  </div>
+
+  <form class="contact-form" onsubmit="saveContact(event)">
+    <input id="c-name" type="text" placeholder="Your Name" required>
+    <input id="c-email" type="email" placeholder="Your Email" required>
+    <textarea id="c-message" placeholder="Your Message" required></textarea>
+    <button class="btn primary">Send Message</button>
+  </form>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section id="feedback" class="section soft">
+  <div class="section-head center">
+    <h2>Feedback</h2>
+    <p>Your feedback helps us improve our services.</p>
+  </div>
+
+  <form class="contact-form" onsubmit="saveFeedback(event)">
+    <input id="f-name" type="text" placeholder="Your Name" required>
+    <textarea id="f-message" placeholder="Your Feedback" required></textarea>
+    <button class="btn outline">Submit Feedback</button>
+  </form>
+
+  <!-- ADMIN AREA -->
+  <div class="admin-area">
+    <button class="btn outline" onclick="adminLogin()">Admin Login</button>
+
+    <button
+      id="adminExport"
+      class="btn export"
+      onclick="exportExcel()"
+      style="display:none">
+      Export Feedback (CSV)
+    </button>
+  </div>
+</section>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>
